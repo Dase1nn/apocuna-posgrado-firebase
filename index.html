@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APOCUNA HUB — Experiencia de Innovación en Firebase (Posgrado)</title>
+  <meta name="description" content="Presentación ejecutiva de 10 minutos sobre la experiencia de innovación de Apocuna Hub para público en formación: sistematización de 20 usuarios, migración a Firebase Hosting + Cloud Firestore e integraciones v3." />
+
+  <!-- Tipografía de autor: Bricolage Grotesque + Schibsted Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="css/apocuna-editorial.css?v=13" />
+</head>
+<body class="slide-is-light">
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ===================================================================
+           SLIDE 1 — CARÁTULA (MISMO DISEÑO KENÉ + PORTADA POSGRADO)
+           =================================================================== -->
+      <section data-background-color="#FAF7E9" data-canvas-theme="light" data-slide-key="cover">
+        <div class="stage split-cover">
+          <div class="cover-left">
+            <div class="cover-top-line anim-lead">
+              <span>Innovación Pública y Formación · Posgrado</span>
+              <span class="data-num">2026</span>
+            </div>
+
+            <div class="cover-wordmark-wrap">
+              <h1 class="cover-h1 anim-lead">APOCUNA<br>HUB<span class="dot-policy">.</span></h1>
+              <p class="cover-subtitle anim-support">
+                De prototipo abierto a plataforma inteligente en Firebase para público en formación.
+              </p>
+            </div>
+
+            <div class="cover-foot anim-support">
+              <div class="kene-strip" aria-hidden="true">
+                <span class="ks-blue"></span>
+                <span class="ks-green"></span>
+                <span class="ks-gold"></span>
+                <span class="ks-pink"></span>
+                <span class="ks-blue"></span>
+                <span class="ks-green"></span>
+              </div>
+              <div class="cover-meta-row">
+                <span class="cover-launch-pill">
+                  <span class="cover-launch-dot" aria-hidden="true"></span>
+                  apocuna-hub.web.app
+                </span>
+                <span>Exposición ejecutiva · 10 min · 7 slides</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-right">
+            <svg class="cover-kene-svg" id="cover-kene-frame" viewBox="0 0 460 620" fill="none" aria-hidden="true">
+              <path class="kene-draw-path kene-border-path" d="M 18 18 H 442 V 602 H 18 Z" stroke="#F0BB38" stroke-width="1.5" stroke-opacity="0.38" />
+              <polyline points="48,18 48,74 118,74 118,128 342,128 342,74 412,74 412,18" stroke="#2775AA" stroke-width="2" stroke-opacity="0.22" />
+              <polyline points="48,602 48,546 118,546 118,492 342,492 342,546 412,546 412,602" stroke="#1B8668" stroke-width="2" stroke-opacity="0.22" />
+              <polyline points="18,180 76,180 76,440 18,440" stroke="#DF6A90" stroke-width="2" stroke-opacity="0.22" />
+              <polyline points="442,180 384,180 384,440 442,440" stroke="#F0BB38" stroke-width="2" stroke-opacity="0.22" />
+              <polyline class="kene-draw-path kene-color-line" points="48,18 48,74 118,74 118,128 342,128 342,74 412,74 412,18" stroke="#2775AA" stroke-width="3" />
+              <polyline class="kene-draw-path kene-color-line" points="48,602 48,546 118,546 118,492 342,492 342,546 412,546 412,602" stroke="#1B8668" stroke-width="3" />
+              <polyline class="kene-draw-path kene-color-line" points="18,180 76,180 76,440 18,440" stroke="#DF6A90" stroke-width="3" />
+              <polyline class="kene-draw-path kene-color-line" points="442,180 384,180 384,440 442,440" stroke="#F0BB38" stroke-width="3" />
+            </svg>
+
+            <div class="cover-emblem-box anim-support">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="Isotipo Apocuna Hub">
+                <rect x="2" y="2" width="116" height="116" fill="#FAF7E9" stroke="#171B18" stroke-width="4"/>
+                <rect x="10" y="10" width="100" height="100" fill="#FAF7E9" stroke="#171B18" stroke-width="3"/>
+                <polygon points="13,13 60,13 60,60 13,60" fill="#2775AA"/>
+                <polygon points="60,13 107,13 107,60 60,60" fill="#DF6A90"/>
+                <polygon points="13,60 107,60 107,107 13,107" fill="#1B8668"/>
+                <line x1="60" y1="10" x2="60" y2="60" stroke="#171B18" stroke-width="3"/>
+                <line x1="10" y1="60" x2="110" y2="60" stroke="#171B18" stroke-width="3"/>
+                <polygon points="60,18 72,18 72,30 84,30 84,42 96,42 96,54 102,54 102,66 96,66 96,78 84,78 84,90 72,90 72,102 48,102 48,90 36,90 36,78 24,78 24,66 18,66 18,54 24,54 24,42 36,42 36,30 48,30 48,18" fill="#FAF7E9" stroke="#171B18" stroke-width="3" stroke-linejoin="miter"/>
+                <polygon points="60,28 66,28 66,38 76,38 76,48 86,48 86,56 92,56 92,64 86,64 86,72 76,72 76,82 66,82 66,92 54,92 54,82 44,82 44,72 34,72 34,64 28,64 28,56 34,56 34,48 44,48 44,38 54,38 54,28" fill="#F0BB38" stroke="#171B18" stroke-width="3" stroke-linejoin="miter"/>
+                <polygon points="54,42 66,42 66,54 78,54 78,66 66,66 66,78 54,78 54,66 42,66 42,54 54,54" fill="#FAF7E9" stroke="#171B18" stroke-width="2.8" stroke-linejoin="miter"/>
+                <rect x="55" y="55" width="10" height="10" fill="#D93829" stroke="#171B18" stroke-width="2.2"/>
+                <rect x="19" y="19" width="7" height="7" fill="#FAF7E9" stroke="#171B18" stroke-width="2"/>
+                <rect x="94" y="19" width="7" height="7" fill="#FAF7E9" stroke="#171B18" stroke-width="2"/>
+                <rect x="19" y="94" width="7" height="7" fill="#F0BB38" stroke="#171B18" stroke-width="2"/>
+                <rect x="94" y="94" width="7" height="7" fill="#F0BB38" stroke="#171B18" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <strong>[0:00 – 0:50 · 50 seg] Carátula</strong><br>
+          • Presentar Apocuna Hub como una experiencia de innovación digital pensada para quienes se forman en gestión pública, ciencia política e investigación aplicada en el Perú.<br>
+          • Hoy veremos el salto completo: problema real, validación con 20 usuarios y migración a <code>https://apocuna-hub.web.app/</code>.
+        </aside>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 2 — CONTENIDO 1: ENFOQUE DE INNOVACIÓN Y PÚBLICO EN FORMACIÓN
+           =================================================================== -->
+      <section data-background-color="#121614" data-canvas-theme="dark" data-slide-key="innovacion">
+        <div class="stage stage-pad surface-dark">
+          <header class="ed-header anim-lead">
+            <div>
+              <h2 class="ed-title">1. Innovar para quien aprende y decide con evidencia.</h2>
+            </div>
+            <p class="ed-sub">Reducir la fricción entre repositorios dispersos y preguntas reales de análisis.</p>
+          </header>
+
+          <div class="pg-split">
+            <div class="pg-stack anim-support">
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--blue">El punto de partida</span>
+                <h3>Información pública existe, pero en silos</h3>
+                <p>El Peruano, MEF, INEI, CEPLAN y SENAMHI operan desconectados: un estudiante o analista invierte horas antes de cruzar una sola variable.</p>
+              </article>
+
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--gold">Foco pedagógico</span>
+                <h3>Cerrar la brecha Dato → Interpretación</h3>
+                <p>La innovación no es acumular enlaces: cada fuente incorpora Ficha Técnica metodológica, llaves de cruce (<code>UBIGEO</code>, <code>CUI</code>, <code>COD_MOD</code>) y contexto.</p>
+              </article>
+
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--green">Propuesta de valor</span>
+                <h3>Curaduría viva + laboratorio interactivo</h3>
+                <p>Articula normativa diaria asistida por IA, políticas nacionales, evidencia empírica y maquetas web donde la teoría se manipula en vivo.</p>
+              </article>
+            </div>
+
+            <figure class="app-shot-frame pg-shot-lg anim-support">
+              <div class="app-shot-chrome">
+                <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="app-shot-url">apocuna-hub.web.app</span>
+                <span class="app-shot-tag">NUEVA PLATAFORMA</span>
+              </div>
+              <div class="app-shot-viewport">
+                <img src="assets/firebase/01_home_firebase.png" alt="Captura real de la nueva plataforma Apocuna Hub en Firebase mostrando 586 normas en seguimiento, 37 fuentes y Modo Personalizado" width="1280" height="800" />
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <strong>[0:50 – 2:20 · 1m30] Contenido 1: Enfoque de Innovación</strong><br>
+          • Explicar que el público en formación (pregrado, posgrado, analistas junior) no solo necesita links, sino saber <em>cómo cruzar</em> la fuente sin perderse.<br>
+          • Mostrar a la derecha cómo la nueva interfaz en Firebase ordena todo en una sola pantalla.
+        </aside>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 3 — CONTENIDO 2: DE STREAMLIT A FIREBASE (ARQUITECTURA)
+           =================================================================== -->
+      <section data-background-color="#FAF7E9" data-canvas-theme="light" data-slide-key="migracion">
+        <div class="stage stage-pad surface-light">
+          <header class="ed-header anim-lead">
+            <div>
+              <h2 class="ed-title">2. Del prototipo en Streamlit a Firebase nativo.</h2>
+            </div>
+            <p class="ed-sub">Migración de arquitectura con estado a plataforma web moderna sin recargas.</p>
+          </header>
+
+          <div class="pg-compare-wrap">
+            <div class="pg-compare-grid anim-support">
+              <div class="pg-cg-head pg-cg-head--dim">Dimensión</div>
+              <div class="pg-cg-head pg-cg-head--old">Antes · Streamlit Cloud (v1/v2)</div>
+              <div class="pg-cg-head pg-cg-head--new">Ahora · Firebase (apocuna-hub.web.app)</div>
+
+              <div class="pg-cg-cell pg-cg-cell--dim">Motor web</div>
+              <div class="pg-cg-cell pg-cg-cell--old">Servidor Python con WebSockets: cada clic recarga todo el script.</div>
+              <div class="pg-cg-cell pg-cg-cell--new">React 19 + TypeScript + Vite sobre CDN global de Firebase Hosting.</div>
+
+              <div class="pg-cg-cell pg-cg-cell--dim">Estado y navegación</div>
+              <div class="pg-cg-cell pg-cg-cell--old">Reinicio al retroceder en subgrupos; experiencia lenta en móvil.</div>
+              <div class="pg-cg-cell pg-cg-cell--new">Rutas URL reales, subgrupos desplegables y respuesta instantánea.</div>
+
+              <div class="pg-cg-cell pg-cg-cell--dim">Datos y sincronización</div>
+              <div class="pg-cg-cell pg-cg-cell--old">Lectura estática de JSONs locales en cada sesión.</div>
+              <div class="pg-cg-cell pg-cg-cell--new">Cloud Firestore + bundle optimizado sincronizado vía GitHub Actions.</div>
+
+              <div class="pg-cg-cell pg-cg-cell--dim">Cuentas y personalización</div>
+              <div class="pg-cg-cell pg-cg-cell--old">Vista única anónima sin preferencias ni perfiles de estudio.</div>
+              <div class="pg-cg-cell pg-cg-cell--new">Firebase Auth (Google + Modo Demo) y vistas curadas por intereses.</div>
+            </div>
+
+            <div class="pg-pipeline-bar anim-support">
+              <div class="pg-pipe-node">
+                <strong>GitHub Actions</strong>
+                <span>Ingesta diaria + Gemini + Audit</span>
+              </div>
+              <span class="pg-pipe-arrow">→</span>
+              <div class="pg-pipe-node">
+                <strong>Cloud Firestore</strong>
+                <span>Reglas + Sincronización live</span>
+              </div>
+              <span class="pg-pipe-arrow">→</span>
+              <div class="pg-pipe-node">
+                <strong>Firebase Hosting</strong>
+                <span>SPA React 19 · WCAG AA</span>
+              </div>
+              <span class="pg-pipe-arrow">→</span>
+              <div class="pg-pipe-node">
+                <strong>Usuario en Formación</strong>
+                <span>apocuna-hub.web.app</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <strong>[2:20 – 4:00 · 1m40] Contenido 2: Migración a Firebase</strong><br>
+          • Streamlit nos permitió validar rápido en 3 semanas, pero tenía techo técnico en aula (cuando 20 personas entraban a la vez o volvían atrás, se reiniciaba).<br>
+          • Migrar a React 19 + Firebase Hosting + Cloud Firestore preservó los scripts Python en GitHub Actions y eliminó la fricción de velocidad y estado.
+        </aside>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 4 — CONTENIDO 3: SISTEMATIZACIÓN EMPÍRICA (20 PAPELES)
+           =================================================================== -->
+      <section data-background-color="#121614" data-canvas-theme="dark" data-slide-key="sistematizacion">
+        <div class="stage stage-pad surface-dark">
+          <header class="ed-header anim-lead">
+            <div>
+              <h2 class="ed-title">3. Sistematización: qué reveló la prueba con 20 usuarios.</h2>
+            </div>
+            <p class="ed-sub">Evidencia recogida en taller práctico (20 papeles físicos: anverso individual y reverso grupal).</p>
+          </header>
+
+          <div class="pg-sist-grid">
+            <div class="pg-sist-box anim-support">
+              <div>
+                <span class="pg-tag pg-tag--blue">Anverso · Desempeño individual (N = 20)</span>
+                <div class="pg-sist-kpis">
+                  <div class="pg-mini-kpi">
+                    <div class="num" style="color:#4CE0B3;"><span data-count-to="20">20</span>%</div>
+                    <div class="lbl">Completos<br>(4 / 20 papeles)</div>
+                  </div>
+                  <div class="pg-mini-kpi">
+                    <div class="num" style="color:#F0BB38;"><span data-count-to="50">50</span>%</div>
+                    <div class="lbl">Parciales<br>(10 / 20 papeles)</div>
+                  </div>
+                  <div class="pg-mini-kpi">
+                    <div class="num" style="color:#67ECC4;"><span data-count-to="85">85</span>%</div>
+                    <div class="lbl">Feedback grupal<br>(17 / 20 reversos)</div>
+                  </div>
+                </div>
+
+                <div class="pg-bars-stack">
+                  <div class="pg-bar-row">
+                    <div class="pg-bar-meta"><span>Salto completo (Dato → Información → Interpretación)</span><span class="data-num">20% (4/20)</span></div>
+                    <div class="pg-bar-track"><div class="pg-bar-fill" style="background:#4CE0B3;" data-width-to="20%"></div></div>
+                  </div>
+                  <div class="pg-bar-row">
+                    <div class="pg-bar-meta"><span>Avance parcial (ubicaron fuente, faltó interpretar)</span><span class="data-num">50% (10/20)</span></div>
+                    <div class="pg-bar-track"><div class="pg-bar-fill" style="background:#F0BB38;" data-width-to="50%"></div></div>
+                  </div>
+                  <div class="pg-bar-row">
+                    <div class="pg-bar-meta"><span>Participación grupal con auditoría de producto</span><span class="data-num">85% (17/20)</span></div>
+                    <div class="pg-bar-track"><div class="pg-bar-fill" style="background:#78C2F4;" data-width-to="85%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pg-sist-quote">
+                <strong>Hallazgo central:</strong> el público ubica el dato (<em>GOES-19</em>, <em>ESCALE</em>, <em>SIAF</em>, <em>SIGRID</em>), pero se traba al interpretar. Caso ejemplar <strong>#17</strong> integró 3 fuentes (SIGRID + INDECI + MEF PP 0068).
+              </div>
+            </div>
+
+            <div class="pg-stack anim-support">
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--green">Fortalezas validadas (Reverso grupal)</span>
+                <h3>Guías de uso, resúmenes IA y rapidez de acceso</h3>
+                <p>Destacaron las Fichas Técnicas con fuentes claras (4), la explicación IA de normas de <em>El Peruano</em> (4), la diversidad/rapidez (6) y la línea gráfica (2).</p>
+              </article>
+
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--gold">Fricciones críticas detectadas</span>
+                <h3>Estado perdido, filtros limitados y siglas sin glosario</h3>
+                <p>Pérdida de pantalla al retroceder (3), buscador sin reconocimiento de siglas ni multiselección (6), nomenclatura poco intuitiva para no expertos (3) y error al limpiar búsqueda.</p>
+              </article>
+
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--red">Mandato directo para el rediseño v3</span>
+                <h3>Dominio propio, seguridad y navegación persistente</h3>
+                <p>Pidieron dominio propio en lugar de subdominio temporal (3), explicar siglas como CEPLAN/LOPE y mejorar la claridad visual en uso móvil.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <strong>[4:00 – 6:00 · 2m00] Contenido 3: Sistematización de los 20 Papeles</strong><br>
+          • Este fue nuestro punto de inflexión empírico: evaluamos 20 usuarios reales en 40 minutos.<br>
+          • Aprendimos dos cosas: (1) el usuario no se pierde buscando fuentes, se pierde conectando la interpretación; (2) las fricciones de Streamlit (reinicios, filtros rígidos, siglas, dominio temporal) eran el verdadero obstáculo para su adopción.
+        </aside>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 5 — CONTENIDO 4: NUEVAS INTEGRACIONES Y RESULTADOS EN FIREBASE
+           =================================================================== -->
+      <section data-background-color="#FAF7E9" data-canvas-theme="light" data-slide-key="integraciones">
+        <div class="stage stage-pad surface-light">
+          <header class="ed-header anim-lead">
+            <div>
+              <h2 class="ed-title">4. Integraciones nacidas de la sistematización.</h2>
+            </div>
+            <p class="ed-sub">Cada fricción reportada generó una solución directa en <code>apocuna-hub.web.app</code>.</p>
+          </header>
+
+          <div class="pg-integ-layout">
+            <div class="pg-integ-cards anim-support">
+              <article class="pg-item pg-item--light">
+                <span class="pg-tag pg-tag--blue">Auth + Onboarding 3 pasos</span>
+                <h3>Google Sign-In y Modo Demo instantáneo</h3>
+                <p>Flujo guiado en 3 pasos (Rol, enfoque temático/GRD y vista previa) con cambio rápido entre <strong>Modo Base</strong> y <strong>Modo Personalizado</strong>.</p>
+              </article>
+
+              <article class="pg-item pg-item--light">
+                <span class="pg-tag pg-tag--gold">Buscador + Glosario Siglas</span>
+                <h3>Búsqueda asociativa sin callejones</h3>
+                <p>Motor <code>PERU_ACRONYMS</code> que resuelve siglas (<code>LOPE</code>, <code>CEPLAN</code>, <code>SIAF</code>, <code>PP 0068</code>), plurales y errores tipográficos con estado persistente.</p>
+              </article>
+
+              <article class="pg-item pg-item--light">
+                <span class="pg-tag pg-tag--green">11 Sistemas + Ensayos</span>
+                <h3>Guías interactivas y 11 Sistemas LOPE</h3>
+                <p>Cada sistema rector incorpora ficha auditada, guía interactiva de 4 fases y ensayo analítico (&gt;1,200 palabras) más 3 maquetas vivas.</p>
+              </article>
+
+              <article class="pg-item pg-item--light">
+                <span class="pg-tag pg-tag--pink">Calidad + Confianza</span>
+                <h3>Auditoría semanal y diseño WCAG AA</h3>
+                <p>Workflow automático <code>auditoria_links.yml</code>, subgrupos desplegables sin reinicios, loader Kené de 4 bloques y dominio Firebase.</p>
+              </article>
+            </div>
+
+            <div class="pg-dual-shots anim-support">
+              <figure class="app-shot-frame app-shot-frame--light" style="box-shadow:none;">
+                <div class="app-shot-chrome">
+                  <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="app-shot-url">Personaliza tu Apocuna Hub</span>
+                  <span class="app-shot-tag">AUTH · DEMO</span>
+                </div>
+                <div class="app-shot-viewport">
+                  <img src="assets/firebase/02_auth_onboarding.png" alt="Modal de acceso Google y Modo Demo interactivo en apocuna-hub.web.app" width="1280" height="800" />
+                </div>
+              </figure>
+
+              <figure class="app-shot-frame app-shot-frame--light" style="box-shadow:none;">
+                <div class="app-shot-chrome">
+                  <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="app-shot-url">Buscador asociativo + Siglas</span>
+                  <span class="app-shot-tag">LOPE · CEPLAN</span>
+                </div>
+                <div class="app-shot-viewport">
+                  <img src="assets/firebase/03_buscador_siglas.png" alt="Buscador asociativo con atajos de siglas LOPE, CEPLAN, Lluvias FEN y perfil Estudiante GRD en modo Demo" width="1280" height="800" />
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <strong>[6:00 – 7:45 · 1m45] Contenido 4: Nuevas Integraciones</strong><br>
+          • Señalar cómo cada tarjeta responde a una queja exacta de los 20 papeles: ¿no entendían CEPLAN? Se creó <code>PERU_ACRONYMS</code> y chips rápidos. ¿Se perdía el estado? Router React estable.<br>
+          • Destacar el <strong>Modo Demo sin cuenta</strong> pensado especialmente para clases y talleres.
+        </aside>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 6 — CONTENIDO 5: RESULTADOS PARA FORMACIÓN E INVESTIGACIÓN
+           =================================================================== -->
+      <section data-background-color="#121614" data-canvas-theme="dark" data-slide-key="formacion">
+        <div class="stage stage-pad surface-dark">
+          <header class="ed-header anim-lead">
+            <div>
+              <h2 class="ed-title">5. Qué logra hoy el usuario en formación.</h2>
+            </div>
+            <p class="ed-sub">Resultados tangibles tras consolidar datos, normativa y teoría en una sola superficie.</p>
+          </header>
+
+          <div class="pg-split">
+            <figure class="app-shot-frame pg-shot-lg anim-support">
+              <div class="app-shot-chrome">
+                <div class="app-shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="app-shot-url">apocuna-hub.web.app/datos</span>
+                <span class="app-shot-tag">37 FUENTES AUDITADAS</span>
+              </div>
+              <div class="app-shot-viewport">
+                <img src="assets/firebase/05_datos_firebase.png" alt="Módulo Políticas y Datos Abiertos en Firebase mostrando 37 fuentes comprobadas, filtros y políticas CEPLAN" width="1280" height="800" />
+              </div>
+            </figure>
+
+            <div class="pg-stack anim-support">
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--green">1 · Autonomía metodológica</span>
+                <h3>De buscar portales a diseñar el cruce</h3>
+                <p><strong>42 fichas técnicas</strong> con capturas paso a paso, variables clave y llaves territoriales (<code>UBIGEO</code>, <code>CUI</code>, <code>COD_MOD</code>) listas para tesis e informes.</p>
+              </article>
+
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--blue">2 · Lectura contextual diaria</span>
+                <h3>Normativa oficial explicada en claro</h3>
+                <p><strong>586 normas en seguimiento</strong> desde <em>El Peruano</em> clasificadas en Polity/Policy con verificación criptográfica y síntesis asistida por IA.</p>
+              </article>
+
+              <article class="pg-item">
+                <span class="pg-tag pg-tag--pink">3 · Aprendizaje activo escalable</span>
+                <h3>Sostenible a costo cero por equipo compacto</h3>
+                <p>La arquitectura serverless en Firebase Hosting + GitHub Actions opera dentro de cuotas gratuitas sin servidor dedicado.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <strong>[7:45 – 9:05 · 1m20] Contenido 5: Impacto Formativo</strong><br>
+          • Recapitular el impacto para docentes, tesistas y profesionales: menos tiempo descargando archivos sueltos y más tiempo formulando hipótesis y evaluando políticas.<br>
+          • Recalcar que toda la operación automatizada corre de forma sostenible sobre Firebase + GitHub Actions.
+        </aside>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 7 — RECUENTO FINAL Y CIERRE (BENTO GRID + QR FIREBASE)
+           =================================================================== -->
+      <section data-background-color="#FAF7E9" data-canvas-theme="light" data-slide-key="bento">
+        <div class="stage bento-stage surface-light">
+          <div class="bento-head-row anim-lead">
+            <h2>Apocuna Hub en Firebase · Recuento final</h2>
+            <span>Acceso abierto · <code>https://apocuna-hub.web.app/</code></span>
+          </div>
+
+          <div class="bento-matrix">
+            <!-- 1. Escuela y Sistemas LOPE -->
+            <article class="bento-tile bt-escuela anim-bento">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;">
+                <div>
+                  <div class="bt-num" style="font-size:32px;color:#2775AA;" data-count-to="12">12</div>
+                  <div class="bt-lbl">Cursos</div>
+                </div>
+                <div>
+                  <div class="bt-num" style="font-size:32px;color:#B23A64;">2</div>
+                  <div class="bt-lbl">Becas</div>
+                </div>
+                <div>
+                  <div class="bt-num" style="font-size:32px;color:#1B8668;" data-count-to="11">11</div>
+                  <div class="bt-lbl">Sistemas LOPE</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Fuentes auditadas continuamente -->
+            <article class="bento-tile bt-enlaces anim-bento">
+              <div class="bt-num" style="font-size:40px;color:#FAF7E9;" data-count-to="37">37</div>
+              <div class="bt-lbl">Portales oficiales con auditoría semanal</div>
+            </article>
+
+            <!-- 3. 42 fichas técnicas + 20 papeles de validación -->
+            <article class="bento-tile bt-fichas anim-bento">
+              <div style="display:flex;align-items:baseline;justify-content:center;gap:14px;">
+                <div>
+                  <div class="bt-num" style="font-size:42px;color:#2775AA;" data-count-to="42">42</div>
+                  <div class="bt-lbl">Fichas técnicas</div>
+                </div>
+                <span style="font-size:22px;font-weight:700;color:#525B55;">+</span>
+                <div>
+                  <div class="bt-num" style="font-size:42px;color:#1B8668;" data-count-to="20">20</div>
+                  <div class="bt-lbl">Casos de prueba real</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. 20 Políticas CEPLAN + 27 Evaluaciones -->
+            <article class="bento-tile bt-ceplan anim-bento">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                  <div class="bt-num" style="font-size:34px;color:#2775AA;">20</div>
+                  <div class="bt-lbl">Políticas CEPLAN</div>
+                </div>
+                <div>
+                  <div class="bt-num" style="font-size:34px;color:#1B8668;">27</div>
+                  <div class="bt-lbl">Evaluaciones</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Normas en seguimiento (Polity / Policy) -->
+            <article class="bento-tile bt-normas anim-bento">
+              <div>
+                <div class="bt-num" style="font-size:44px;color:#121614;" data-count-to="586">586</div>
+                <div class="bt-lbl" style="margin-top:6px;">Normas diarias en seguimiento</div>
+              </div>
+              <div class="bt-dual-chips">
+                <div class="bt-axis-chip">
+                  <span>Eje</span>
+                  <strong style="color:#78C2F4;">POLITY</strong>
+                </div>
+                <div class="bt-axis-chip">
+                  <span>Eje</span>
+                  <strong style="color:#4CE0B3;">POLICY</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Centro: APOCUNA HUB + GRACIAS -->
+            <article class="bento-tile bt-hero anim-bento">
+              <div class="bt-hero-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="Isotipo Apocuna Hub">
+                  <rect x="2" y="2" width="116" height="116" fill="#FAF7E9" stroke="#171B18" stroke-width="4"/>
+                  <rect x="10" y="10" width="100" height="100" fill="#FAF7E9" stroke="#171B18" stroke-width="3"/>
+                  <polygon points="13,13 60,13 60,60 13,60" fill="#2775AA"/>
+                  <polygon points="60,13 107,13 107,60 60,60" fill="#DF6A90"/>
+                  <polygon points="13,60 107,60 107,107 13,107" fill="#1B8668"/>
+                  <line x1="60" y1="10" x2="60" y2="60" stroke="#171B18" stroke-width="3"/>
+                  <line x1="10" y1="60" x2="110" y2="60" stroke="#171B18" stroke-width="3"/>
+                  <polygon points="60,18 72,18 72,30 84,30 84,42 96,42 96,54 102,54 102,66 96,66 96,78 84,78 84,90 72,90 72,102 48,102 48,90 36,90 36,78 24,78 24,66 18,66 18,54 24,54 24,42 36,42 36,30 48,30 48,18" fill="#FAF7E9" stroke="#171B18" stroke-width="3" stroke-linejoin="miter"/>
+                  <polygon points="60,28 66,28 66,38 76,38 76,48 86,48 86,56 92,56 92,64 86,64 86,72 76,72 76,82 66,82 66,92 54,92 54,82 44,82 44,72 34,72 34,64 28,64 28,56 34,56 34,48 44,48 44,38 54,38 54,28" fill="#F0BB38" stroke="#171B18" stroke-width="3" stroke-linejoin="miter"/>
+                  <polygon points="54,42 66,42 66,54 78,54 78,66 66,66 66,78 54,78 54,66 42,66 42,54 54,54" fill="#FAF7E9" stroke="#171B18" stroke-width="2.8" stroke-linejoin="miter"/>
+                  <rect x="55" y="55" width="10" height="10" fill="#D93829" stroke="#171B18" stroke-width="2.2"/>
+                </svg>
+              </div>
+              <h3 class="bt-hero-title">APOCUNA HUB<span class="dot-policy">.</span></h3>
+              <p class="bt-hero-sub">Firebase Hosting · Cloud Firestore · Auth + Modo Demo</p>
+              <div class="kene-strip" style="max-width:220px;height:6px;" aria-hidden="true">
+                <span class="ks-blue"></span>
+                <span class="ks-green"></span>
+                <span class="ks-gold"></span>
+                <span class="ks-pink"></span>
+                <span class="ks-blue"></span>
+                <span class="ks-green"></span>
+              </div>
+            </article>
+
+            <!-- 7. FEN + PP 0068 -->
+            <article class="bento-tile bt-fen anim-bento">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="bt-num" style="font-size:40px;color:#7A5100;" data-count-to="16">16</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#B4271A;">
+                  <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><circle cx="12" cy="12" r="2"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
+                  Radar vivo
+                </span>
+              </div>
+              <div class="bt-lbl">Herramientas El Niño + PP 0068 PREVAED</div>
+            </article>
+
+            <!-- 8. Biblioteca y Revistas -->
+            <article class="bento-tile bt-biblioteca anim-bento">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;">
+                <div>
+                  <div class="bt-num" style="font-size:36px;color:#B23A64;" data-count-to="58">58</div>
+                  <div class="bt-lbl">Papers / Ensayos</div>
+                </div>
+                <div>
+                  <div class="bt-num" style="font-size:36px;color:#1B8668;">12</div>
+                  <div class="bt-lbl">Revistas indexadas</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. Maquetas + Gracias -->
+            <article class="bento-tile bt-maquetas anim-bento">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+                <div>
+                  <div class="bt-num" style="font-size:46px;color:#B23A64;">3</div>
+                  <div style="font-family:var(--font-display);font-size:17px;font-weight:800;color:#121614;margin-top:4px;line-height:1.15;">
+                    Notas y maquetas vivas
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <span style="font-size:12px;font-weight:600;padding:6px 11px;border-radius:9px;background:#F2EFE0;border:1px solid rgba(18,22,20,0.14);">Easton · Traducción · Rubik</span>
+                  <span style="font-size:12px;font-weight:700;padding:6px 11px;border-radius:9px;background:rgba(27,134,104,0.12);color:#0E5440;border:1px solid rgba(27,134,104,0.3);">Gracias · Atentos a sus aportes</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10. QR Vectorial Real hacia https://apocuna-hub.web.app/ -->
+            <article class="bento-tile bt-qr anim-bento">
+              <div class="bt-qr-wrap">
+                <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                  <span style="font-size:12.5px;font-weight:700;color:#F0BB38;">Muchas gracias · Nueva plataforma en vivo</span>
+                  <h3 style="font-family:var(--font-display);font-size:22px;font-weight:800;color:#FAF7E9;line-height:1.15;">Explora Apocuna Hub en Firebase</h3>
+                  <div class="data-num" style="font-size:12.5px;color:#67ECC4;display:flex;flex-direction:column;gap:2px;margin-top:2px;">
+                    <span>https://apocuna-hub.web.app/</span>
+                    <span style="color:#ACBBB2;font-size:11.5px;">Estaremos atentos a sus observaciones</span>
+                  </div>
+                </div>
+                <div class="bt-qr-code-box">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="Código QR hacia https://apocuna-hub.web.app/">
+                    <path fill="#FAF7E9" d="M0 0h33v33h-33z"/>
+                    <path stroke="#121614" d="M2 2.5h7M13 2.5h3M18 2.5h1M20 2.5h2M24 2.5h7M2 3.5h1M8 3.5h1M10 3.5h1M16 3.5h3M21 3.5h2M24 3.5h1M30 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M11 4.5h1M13 4.5h1M15 4.5h2M18 4.5h1M20 4.5h1M24 4.5h1M26 4.5h3M30 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M11 5.5h1M13 5.5h1M15 5.5h3M21 5.5h1M24 5.5h1M26 5.5h3M30 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M10 6.5h1M12 6.5h2M16 6.5h1M19 6.5h3M24 6.5h1M26 6.5h3M30 6.5h1M2 7.5h1M8 7.5h1M13 7.5h1M15 7.5h1M20 7.5h3M24 7.5h1M30 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h7M11 9.5h1M14 9.5h3M18 9.5h2M22 9.5h1M2 10.5h1M4 10.5h1M6 10.5h1M8 10.5h1M12 10.5h1M16 10.5h2M19 10.5h1M26 10.5h1M29 10.5h1M3 11.5h3M10 11.5h2M13 11.5h2M16 11.5h2M19 11.5h1M22 11.5h1M24 11.5h1M27 11.5h1M30 11.5h1M3 12.5h1M5 12.5h1M8 12.5h1M11 12.5h1M15 12.5h1M20 12.5h1M22 12.5h4M28 12.5h3M5 13.5h3M9 13.5h2M14 13.5h1M17 13.5h1M19 13.5h2M22 13.5h1M25 13.5h1M29 13.5h1M2 14.5h1M5 14.5h1M8 14.5h1M11 14.5h1M18 14.5h2M21 14.5h4M27 14.5h1M29 14.5h2M2 15.5h1M5 15.5h2M9 15.5h2M12 15.5h1M15 15.5h1M17 15.5h4M23 15.5h2M27 15.5h1M30 15.5h1M4 16.5h2M8 16.5h1M12 16.5h1M16 16.5h3M20 16.5h1M22 16.5h2M25 16.5h1M27 16.5h1M29 16.5h2M2 17.5h1M4 17.5h1M6 17.5h1M9 17.5h2M12 17.5h1M14 17.5h3M18 17.5h2M23 17.5h2M26 17.5h2M29 17.5h1M5 18.5h10M16 18.5h2M19 18.5h1M22 18.5h3M27 18.5h1M29 18.5h2M3 19.5h2M10 19.5h1M13 19.5h2M16 19.5h2M19 19.5h2M22 19.5h3M27 19.5h2M30 19.5h1M2 20.5h1M4 20.5h3M8 20.5h1M11 20.5h5M20 20.5h1M24 20.5h1M26 20.5h1M29 20.5h2M3 21.5h5M10 21.5h1M14 21.5h1M17 21.5h1M19 21.5h1M21 21.5h2M25 21.5h1M27 21.5h1M29 21.5h1M2 22.5h1M4 22.5h2M7 22.5h2M10 22.5h2M18 22.5h3M22 22.5h5M10 23.5h1M13 23.5h1M15 23.5h1M17 23.5h2M22 23.5h1M26 23.5h1M28 23.5h3M2 24.5h7M16 24.5h4M21 24.5h2M24 24.5h1M26 24.5h2M29 24.5h2M2 25.5h1M8 25.5h1M11 25.5h6M18 25.5h3M22 25.5h1M26 25.5h2M29 25.5h1M2 26.5h1M4 26.5h3M8 26.5h1M10 26.5h1M12 26.5h2M16 26.5h2M20 26.5h1M22 26.5h5M29 26.5h1M2 27.5h1M4 27.5h3M8 27.5h1M14 27.5h1M16 27.5h2M21 27.5h1M23 27.5h1M26 27.5h1M28 27.5h1M2 28.5h1M4 28.5h3M8 28.5h1M10 28.5h2M13 28.5h1M15 28.5h1M19 28.5h1M25 28.5h3M30 28.5h1M2 29.5h1M8 29.5h1M11 29.5h3M17 29.5h1M21 29.5h2M24 29.5h1M29 29.5h1M2 30.5h7M10 30.5h1M12 30.5h2M16 30.5h1M18 30.5h1M21 30.5h4M26 30.5h1M29 30.5h2"/>
+                  </svg>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <strong>[9:05 – 10:00 · 55 seg] Recuento Final y Cierre</strong><br>
+          • Dejar en pantalla las cifras integrales de la nueva plataforma en Firebase junto al código QR de acceso.<br>
+          • <em>Cierre:</em> «Muchas gracias por su atención; quedamos atentos a sus observaciones y preguntas.»
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- HUD de respaldo offline si Reveal.js CDN no carga -->
+  <div class="fallback-hud" aria-hidden="true">
+    <div class="fallback-progress"><div class="fallback-progress-fill" id="fallback-progress-fill"></div></div>
+    <div class="fallback-nav">
+      <button type="button" class="fallback-nav-btn" id="fallback-prev" aria-label="Slide anterior">←</button>
+      <span class="fallback-nav-btn" id="fallback-counter">1 / 7</span>
+      <button type="button" class="fallback-nav-btn" id="fallback-next" aria-label="Siguiente slide">→</button>
+      <button type="button" class="fallback-nav-btn" id="fallback-notes-btn">Notas [S]</button>
+    </div>
+    <div class="fallback-notes-drawer" id="fallback-notes-drawer" role="dialog" aria-label="Notas del orador">
+      <div class="fallback-notes-head">
+        <span id="fallback-notes-slide">NOTAS · SLIDE 1 / 7</span>
+        <span id="fallback-notes-timer">00:00</span>
+      </div>
+      <div id="fallback-notes-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="js/vendor/anime.umd.min.js"></script>
+  <script src="js/apocuna-motion.js?v=13"></script>
+</body>
+</html>
